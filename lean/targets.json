@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-024402-C9BD-SongProblem103PrimitiveCayley1212",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine $\\operatorname{Prim}(1212)$ and deduce $\\operatorname{Cay}(1212)$ via equation (25). Give a natural decomposition in every degree and exact rank, and use it to obtain the coefficients at every length.\n\nFor the structural formulation, delete the $s>0$ copies of the minimum and lower every remaining rank by one. On a parent word $u$ of length $p$, set\n$$D_u(b)=\\max\\bigl(\\{i:1\\le i\\le b,\\ \\exists j>b,\\ u_i=u_j\\}\\cup\\{0\\}\\bigr)$$\nat each gap $0\\le b\\le p$. The array is zero beyond the final gap. Establish the two branches of the recursion, with all old ranks raised by one on reconstruction.\n\n- In the gap branch, select $s$ distinct gaps with first gap $a$ and insert one minimum in each. Every later selected gap $b$ must satisfy $D_u(b)\\le a$.\n- In the split branch, duplicate the letter at position $t$ and put the first minimum between the copies. Select $s-1$ distinct old gaps $b\\ge t$ with $D_u(b)<t$ for the other minima. Gap $t$ lies immediately after the right copy.\n\nThe source lengths are $n-s$ and $n-s-1$ respectively, with exact rank one less than the output rank. Prove the profile-fiber recurrence by sending each source weight once per permitted move to the updated profile. At a cut after insertion, take the maximum of the relocated old threshold at the corresponding old gap and the last inserted minimum to the left when a further minimum lies to the right. The sentinel $0$ stays fixed. Duplication keeps cuts before $t$, sets the internal cut to $t$, and at a later cut shifts the old threshold by one exactly when it is at least $t$. Sum over ranks and profiles to recover the primitive counts $p_n$, with $p_0=0$.\n\nFor (25), adjoin a new first position to the derivative chain. The ordinary run starts form a subset of the original chain with its induced order. Together with the new first position they carry a primitive avoider. The complementary positions each extend the run whose start precedes them. Establish the natural equivalence under increasing relabeling and its coefficient identity $c_{n+1}=\\sum_{j=0}^n\\binom nj p_{j+1}$, where $c_0=1$. For the rational formal EGFs $P(x)=\\sum_n p_n x^n/n!$ and $C(x)=\\sum_n c_n x^n/n!$, this gives $C'=e^xP'$ and $C=1+\\int_0^x e^tP'(t)\\,dt$. A closed scalar EGF or a finite scalar functional system is a further question.",
+          "title": "Song’s Problem 10.3 on Primitive Cayley Permutations Avoiding 1212",
+          "value": "A crossing profile records the dependence of valid minimum insertions on equal-letter pairs. This yields an exact-rank structural recursion and, by run expansion, determines the general Cayley avoider counts in every degree."
+        },
+        "zh": {
+          "statement": "确定 $\\operatorname{Prim}(1212)$，并通过式 (25) 推出 $\\operatorname{Cay}(1212)$。给出适用于所有长度和精确秩的自然分解，并由此得到每个长度的系数。\n\n在结构分解中删去最小字母的 $s>0$ 个副本，将余下字母的秩减一。对长度为 $p$ 的母字 $u$，在每个间隙 $0\\le b\\le p$ 定义\n$$D_u(b)=\\max\\bigl(\\{i:1\\le i\\le b,\\ \\exists j>b,\\ u_i=u_j\\}\\cup\\{0\\}\\bigr)。$$\n末端间隙之后的数组值取零。证明递推的两个分支。在重构时，旧字母的秩统一加一。\n\n- 在间隙分支中，选 $s$ 个不同间隙，记第一个为 $a$，并在每个所选间隙插入一个最小字母。随后选中的每个间隙 $b$ 须满足 $D_u(b)\\le a$。\n- 在拆分分支中，复制位置 $t$ 的字母，把第一个最小字母插在两份副本之间。为余下最小字母选 $s-1$ 个不同旧间隙 $b\\ge t$，要求 $D_u(b)<t$。旧间隙 $t$ 紧接右边的副本。\n\n两分支的母字长度分别为 $n-s$ 和 $n-s-1$，精确秩均比输出小一。证明按剖面统计的递推，即每种合法操作把源剖面的权重向更新后的剖面贡献一次。插入后的每个间隙取两项的最大值。一项是相应旧间隙的阈值在新位置中的编号，零保持为零。另一项在右侧仍有新插入的最小字母时取左侧最后一个新最小字母的位置，否则取零。复制操作保持 $t$ 之前的阈值，令两副本之间的阈值为 $t$，并在之后的间隙中将大于等于 $t$ 的旧阈值加一。对秩及剖面求和得到本原计数 $p_n$，其中 $p_0=0$。\n\n对式 (25)，在导数位置链前添入一个新的首位置。普通的等值段起点构成原链的一个子集，沿用其诱导序。它们连同新首位置承载一个本原避免字。其余位置各自延长前方最近起点所开启的段。证明该等价与保序重标号相容，并推出系数恒等式 $c_{n+1}=\\sum_{j=0}^n\\binom nj p_{j+1}$，其中 $c_0=1$。对于有理数上的形式指数生成函数 $P(x)=\\sum_n p_n x^n/n!$ 和 $C(x)=\\sum_n c_n x^n/n!$，相应地有 $C'=e^xP'$ 及 $C=1+\\int_0^x e^tP'(t)\\,dt$。闭标量指数生成函数或有限标量函数方程组仍是后续问题。",
+          "title": "Song 问题 10.3：避免 1212 的本原 Cayley 排列",
+          "value": "交叉剖面记录最小字母的合法插入与旧字母相等对之间的依赖关系，从而给出精确秩的结构递推，并由等值段展开得到各阶一般 Cayley 避免字的计数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sebastian Song"
+        ],
+        "locator": "arXiv:2612.04388v1, §10.2, p. 21, Problem 10.3, equation (25), and the 1212 part of Problem 10.2. Definitions 2.1–2.2 and Lemma 2.5 are on pp. 4–5.",
+        "path": "README.md",
+        "prior_credit": "Song poses Problem 10.3 and identifies it with the 1212 component of Problem 10.2. He attributes equation (25) to Giulio Cerbai, Anders Claesson, Dana C. Ernst and Hannah Golab, Proposition 7.3. Fixed-alphabet word counting by Brändén and Mansour, combined with support inversion and the run transform, gives coefficient methods. TrureTuring records the natural two-move construction, profile recurrence and formal series consequences at the cited commit.",
+        "revision": "0daec1c1b9a8b16b9538118526a8efb7867786b0",
+        "sha256": "2dfbb1f232d65759d07eef0691db4d0e730fb799870dc9b6c2360264a8a69074"
+      },
+      "state": "preparing",
+      "target_digest": "a926cfed4c735e72a6bb160619281ea7c399c1b8776ade3c05a42cc2e2eeafa0"
+    }
+  }
 }

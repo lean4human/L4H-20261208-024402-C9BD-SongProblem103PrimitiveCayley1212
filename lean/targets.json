@@ -24,6 +24,30 @@
           "value": "交叉剖面记录最小字母的合法插入与旧字母相等对之间的依赖关系，从而给出精确秩的结构递推，并由等值段展开得到各阶一般 Cayley 避免字的计数。"
         }
       },
+      "review": {
+        "boundary_cases": "Degree zero gives the unique rank-zero augmented seed and general avoider. The primitive count is zero. Degree one has the singleton at rank one. Both endpoint gaps are admitted when eligible, and a split requires a marked parent position.",
+        "correspondence": {
+          "conclusion": "Determine primitive avoiders by a natural two-branch decomposition with a terminating profile recurrence and recover the general avoiders by the natural derivative isomorphism, binomial transform and rational formal EGFs of (25).",
+          "correspondence": "Translate Fin k ranks up by one and use finite-chain covers for adjacency. In the ordinary branch the reduced parent stays flat-free. In the split branch its only flat is at the first minimum gap and removing its right copy gives the parent. A derivative consists of an adjoined first label and a chain of ordinary labels, and its run starts select the derivative of a primitive word. The frozen forward derivative identity recovers the inverse of (25) by cancellation and the primitive initial count.",
+          "definitions": "An exact-rank Cayley word is surjective onto an initial alphabet. The pattern 1212 is a scattered alternating pair of equalities with a strict inequality between the two ranks. Primitive means nonempty with unequal adjacent values. A crossing profile records the largest equality-crossing left endpoint at each cut.",
+          "hypotheses": "Position sets are finite linear orders. Relabelings are order isomorphisms. The positive-rank minimum deletion uses at least one copy of the minimum, and the derivative run bijection uses the fact that consecutive ranks of the pattern 1212 differ.",
+          "reviewer": "site-review-OJeEMA2ar6tCVpezh_3GEdgG2gfxQefEkrm3Qf5IATA",
+          "scope": "The publication covers all degrees and ranks for the 1212 component of 10.2 and its equivalent 10.3. It records the structural and coefficient determination. Closed scalar EGFs and finite scalar functional systems remain further questions in the cited dossier.",
+          "source_statement": "Sebastian Song, arXiv:2612.04388v1, §10.2, printed p. 21, Problem 10.3 and the 1212 component of Problem 10.2, with equation (25) and Definitions 2.1–2.2 on p. 4."
+        },
+        "dependencies": "The frozen Lean uses Mathlib only. The separately checked proof specializes fixed TrureTuring at e06a13acafb2078b0f9de23b9d7aeb845b287ea0, with Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+        "domains": "All finite linear orders at each type universe and all exact alphabet sizes, with finite natural-length profile sums and rational formal series for total counts.",
+        "evidence": {
+          "audit_sha256": "fa105b0fc975a298fd32424f7601a089e0c0b179ba531ae0caa038de605397e0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e4d27294e635f0f90525594ade1a4d4661a12e69ddd708dd5a2d8eef865ccfdf"
+        },
+        "nonvacuity": "Singleton, monotone and split examples witness the decomposition at actual degrees and ranks. The primitive pattern itself provides a degree-four excluded word. A monotone surjective run map preserves exact alphabet and avoidance in both directions.",
+        "preparer": "site-publication-0daec1c1b9a8b16b9538118526a8efb7867786b0",
+        "reviewer": "site-review-OJeEMA2ar6tCVpezh_3GEdgG2gfxQefEkrm3Qf5IATA",
+        "source_sha256": "2dfbb1f232d65759d07eef0691db4d0e730fb799870dc9b6c2360264a8a69074",
+        "target_digest": "a926cfed4c735e72a6bb160619281ea7c399c1b8776ade3c05a42cc2e2eeafa0"
+      },
       "source": {
         "authors": [
           "Sebastian Song"
@@ -34,7 +58,7 @@
         "revision": "0daec1c1b9a8b16b9538118526a8efb7867786b0",
         "sha256": "2dfbb1f232d65759d07eef0691db4d0e730fb799870dc9b6c2360264a8a69074"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a926cfed4c735e72a6bb160619281ea7c399c1b8776ade3c05a42cc2e2eeafa0"
     }
   }

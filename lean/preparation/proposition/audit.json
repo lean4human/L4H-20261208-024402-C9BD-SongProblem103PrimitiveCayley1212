@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty word occurs only in rank zero and enters the general class and the augmented recursion. Rank zero on positive degree, and rank greater than the chain size, have no words.",
+      "clause": "domain",
+      "conclusion": "The two species count the exact same avoidance condition, with the primitive species restricted to nonempty, flat-free words.",
+      "definitions": "Surjectivity onto Fin k expresses use of every rank. The two equalities and one strict rank comparison give precisely the standardized subsequence 1212. Cover relations in the finite chain identify adjacent positions.",
+      "dependencies": "The frozen target defines the word predicates locally using Mathlib finite ordinals, surjectivity and finite-chain covers.",
+      "hypotheses": "The positive-rank decomposition uses Fin (k + 1), whose nonemptiness and surjectivity force the position set to be inhabited. Derivative chains contain the adjoined first position.",
+      "nonvacuity": "The singleton word and every increasing exact-rank word of positive degree satisfy avoidance and flat-freeness.",
+      "quantifiers": "Every finite linearly ordered position set and possible exact natural alphabet size is covered.",
+      "scope_and_credit": "The definitions follow Song's Definitions 2.1–2.2 and the primitive convention in §10.2, which credits Cerbai, Claesson, Ernst and Golab.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoint gaps are allowed. When s=1 the later-gap constraint is empty. The empty parent contributes at degree one by inserting a single minimum.",
+      "clause": "gap-move",
+      "conclusion": "Inserting rank-zero letters and raising each old rank reconstructs precisely the gap case. An equal old pair crossing a later gap would give a forbidden occurrence exactly when its left endpoint is after the first selected gap.",
+      "definitions": "The gap of a new minimum is its zero-based position minus the count of earlier minima. A crossing threshold is the largest one-based left endpoint of an equal old pair across the gap, with zero for an empty maximum.",
+      "dependencies": "The fixed Song1212Minimum.avoids_insertMin_iff and Song1212Moves.gapReduced and its inverse prove the criterion and reconstruction.",
+      "hypotheses": "A flat-free reduced parent has length n−s and rank k. Strict increase of gap indices puts the minima into distinct gaps. At each gap after the first, the crossing threshold is at most the first gap.",
+      "nonvacuity": "Rank one at length one and the two singleton-parent insertions giving 12 and 21 exhibit valid gap moves.",
+      "quantifiers": "For every length n and positive output rank k+1, the move records each possible minimum multiplicity s from 1 through n and every mask of that size.",
+      "scope_and_credit": "The weak threshold and concrete two-branch decomposition are the fixed TrureTuring construction answering Song's 1212 problem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty reduced word has no split. With s=1 the split has no further selections. Old gap t immediately after the right copy remains eligible when its threshold is below t.",
+      "clause": "split-move",
+      "conclusion": "The first minimum separates the two copies. A later chosen gap is valid exactly when its crossing threshold in the parent is strictly below the split position.",
+      "definitions": "After duplication, the internal gap is t in one-based notation. Subtracting one from each later doubled gap index gives its old gap. The strict threshold uses that old index.",
+      "dependencies": "Song1212Moves.decodeSplit and its inverse combine the duplicate-index identities with Song1212Minimum.primitive_insertMin_iff.",
+      "hypotheses": "The reduced word has exactly one flat at the first selected gap. Removing the right copy gives a flat-free parent of length n−s−1 and rank k.",
+      "nonvacuity": "Duplicating the sole parent letter of rank one and separating the copies by the new minimum gives the primitive 1212-avoider 212.",
+      "quantifiers": "All positive output ranks, admissible s, and parent positions are included. The split position is a Fin index, so the case requires a nonempty parent.",
+      "scope_and_credit": "The reduced flat and its inverse are the split branch of the fixed TrureTuring proof for Song's Problem 10.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree zero no positive-rank source or positive minimum cut exists. The degree-zero seed is used only on the parent side of a later recursion.",
+      "clause": "chain-bijection",
+      "conclusion": "Deletion of the minimum with the unique split repair and the corresponding insertions give the natural equivalence. The chosen upper-level maps are the concrete pinned constructions.",
+      "definitions": "ChainParts is the disjoint sum over positive minimum multiplicities and over the gap and split alternatives. Order ranks identify move data under relabeling.",
+      "dependencies": "Song1212.decomposeOn and decompose_natural transport the inverse maps from finite ordinals to each finite chain.",
+      "hypotheses": "The alphabet is exact and positive on the source. The parent uses the rank immediately below it. These are restrictions on the words, independent of which chain labels represent positions.",
+      "nonvacuity": "The degree-one rank-one word maps to the unique minimum-insertion construction on the empty parent.",
+      "quantifiers": "The assertion supplies one family over all finite linearly ordered sets and all k, and quantifies over every increasing relabeling and source word.",
+      "scope_and_credit": "Song asks for Prim(1212) as an L-species. The pinned construction gives its structural determination using the unbounded state allowed in §10.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero remains the sentinel, and cut zero, the last gap, and cuts beyond the end have zero profile. The internal gap of a duplicated letter has that position as its threshold.",
+      "clause": "profile-transport",
+      "conclusion": "Gap and split transitions compute the output crossing profile solely from the input profile and the move, including the shift induced by duplication.",
+      "definitions": "The cut pulls back to the number of old letters to its left. An old positive endpoint is relocated by the complement of the mask. The other maximum contribution comes from equal minima on both sides.",
+      "dependencies": "The fixed Song1212Profile duplication theorem and Song1212Minimum.profile_insertMin supply the equations used by Song1212Recurrence.arrival_profile.",
+      "hypotheses": "The parent profile records equality crossings of old ranks. In the split case the single duplication is applied before the insertions.",
+      "nonvacuity": "A singleton has zero threshold at every cut. Duplicating its letter has threshold one at the middle cut.",
+      "quantifiers": "The transition applies to each numerical parent profile, each eligible mask, and every destination cut.",
+      "scope_and_credit": "The crossing-profile recurrence is the structural contribution of the pinned proof, with the parent alphabet and minima governed by the source definitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The only degree-zero profile is identically zero. Its seed weight is one and the primitive count is zero. A split contribution from a reduced word of length zero vanishes.",
+      "clause": "recurrence",
+      "conclusion": "The smaller profile weights, initialized by the empty profile of weight one, determine all primitive counts when summed over their positive degrees.",
+      "definitions": "At fixed rank each summand multiplies the parent fiber size by the number of eligible masks or splits with the prescribed destination profile. The total weight sums every exact rank that can occur.",
+      "dependencies": "Song1212Recurrence.profile_recurrence, weight_recurrence and primitive_count_fibers give the finite sums. The local adapter proves empty_profile_weight.",
+      "hypotheses": "The gap branch decreases degree by s and the split branch by s+1. Surjectivity bounds the rank by degree, and positive degree excludes rank zero.",
+      "nonvacuity": "The seed produces p₁=1. The parent weights and the number of legal moves determine each further coefficient by induction.",
+      "quantifiers": "The profile-fiber equality covers all n, all positive output ranks k+1, and every bounded destination profile d. The total weight recurrence covers every positive n.",
+      "scope_and_credit": "This is the all-degree exact-rank structural reading of Song 10.3 and the 1212 component of 10.2. Closed scalar generating expressions are a further question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty derivative label chain still gives a one-position word. The selected subset can be empty. The unique empty original word is accounted for by Cay(1212)[0].",
+      "clause": "derivative-species",
+      "conclusion": "Contracting maximal equal runs and expanding each run over its complementary positions give inverse maps at the same exact rank. This realizes Cay(1212)′ ≃ E · Prim(1212)′.",
+      "definitions": "WithBot adds the distinguished first position. Ordinary run starts select a subset of the derivative chain, and the complement has the unique set structure.",
+      "dependencies": "The pinned runsEquiv and derivativeOn construct both inverses, and derivative_natural establishes compatibility under relabeling.",
+      "hypotheses": "Adjacent entries of 1212 are distinct. Thus a monotone surjection from the expanded chain to run indices takes adjacent members of any occurrence to distinct indices. Lifting a contracted occurrence preserves the order and inequalities.",
+      "nonvacuity": "The word 1122 contracts to 12 with one ordinary run start at position three and illustrates that the run data include the precise labels.",
+      "quantifiers": "The derivative equivalence covers each finite ordered chain and each rank, and commutes with every increasing bijection.",
+      "scope_and_credit": "Song's equation (25) cites the general primitive-pattern transform of Cerbai, Claesson, Ernst and Golab, Proposition 7.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0 the binomial sum consists of p₁, giving c₁=1. The two integration constants recover the empty-word conventions.",
+      "clause": "series",
+      "conclusion": "The derivative and forward integral identities are frozen. Multiplication by exp(−x) and the zero primitive constant give P(x)=∫₀ˣexp(−t)C′(t)dt, the inverse half of (25).",
+      "definitions": "Choosing j ordinary run starts from n labels contributes choose(n,j), and the resulting primitive word has length j+1. The formal EGF divides the nth count by n factorial.",
+      "dependencies": "Song1212Runs.binomial_transform and Song1212Series.derivative_identity and integral_identity give the forward formulas. Mathlib's exp_mul_exp_neg_eq_one gives the inverse with p₀=0.",
+      "hypotheses": "The series have initial counts c₀=1 and p₀=0. Rational coefficients allow division by factorials and yield the zero-constant antiderivative.",
+      "nonvacuity": "There are nonzero counts at all positive degrees, witnessed by an increasing exact-rank word. The checked equations determine every coefficient.",
+      "quantifiers": "The binomial identity holds for every derivative degree n≥0, and the formal series identities entail equality of every rational coefficient.",
+      "scope_and_credit": "The formal identities specialize the published transform in (25). Brändén–Mansour fixed-alphabet automata and Cerbai et al. Lemma 8.2 give earlier coefficient methods.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e4d27294e635f0f90525594ade1a4d4661a12e69ddd708dd5a2d8eef865ccfdf",
+  "repository": "lean4human/L4H-20261208-024402-C9BD-SongProblem103PrimitiveCayley1212",
+  "reviewer_operation": "site-review-OJeEMA2ar6tCVpezh_3GEdgG2gfxQefEkrm3Qf5IATA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the pinned arXiv v1 PDF, the English and Chinese portal text, the manuscript and the exact repository Lean bytes. Song explicitly identifies 10.3 with the 1212 part of 10.2. The clauses account for the nonempty primitive species, exact rank, both minimum moves, the bounded profiles and their terminating recurrence, the natural run-start isomorphism and all coefficients. The forward integral is explicit in the frozen target. The inverse of equation (25) follows by multiplying the derivative identity by exp(−x) and integrating with p₀=0. The pinned proof uses the actual deletion and run maps, while the frozen proposition expresses their types and naturality. The structural determination uses the unbounded data contemplated by the source and leaves closed scalar forms as a separate question.",
+  "source_digest": "2dfbb1f232d65759d07eef0691db4d0e730fb799870dc9b6c2360264a8a69074",
+  "target_id": "proposition"
+}

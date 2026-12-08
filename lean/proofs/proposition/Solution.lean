@@ -16,8 +16,8 @@ private theorem empty_profile_weight (d : song1212Profile 0) : song1212Weight d 
       uniq := fun _ => Subtype.ext (Subtype.ext (Subtype.ext (funext fun i => Fin.elim0 i))) }
   simp [song1212Weight, Nat.card_eq_fintype_card]
 
-theorem wishpool_solution.{u} : wishpool_target_prop.{u} := by
+theorem wishpool_solution : wishpool_target_prop := by
   open D5.S3.Combinatorics.Permutation.Cayley.Song1212 in
-  exact ⟨result.{u}.1, result.{u}.2.1, empty_profile_weight, profile_recurrence, weight_recurrence,
+  exact ⟨result.1, result.2.1, empty_profile_weight, profile_recurrence, weight_recurrence,
     rfl, primitive_count_fibers, general_count_zero, binomial_transform, derivative_identity,
     integral_identity⟩
